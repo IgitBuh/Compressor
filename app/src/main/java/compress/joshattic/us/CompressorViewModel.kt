@@ -432,10 +432,7 @@ class CompressorViewModel(application: Application) : AndroidViewModel(applicati
             e.printStackTrace()
             null
         }
-        // Reject Photo Picker synthetic IDs (e.g. "1000040501") — these are MediaStore IDs,
-        // not real filenames. The picker hides the actual name for privacy on Android 13+.
-        if (raw.isNullOrBlank() || raw.matches(Regex("""^\d{6,}$"""))) return null
-        return raw
+        return raw?.takeUnless { it.isBlank() }
     }
 
     private fun sanitizeFilename(name: String): String =
@@ -452,7 +449,6 @@ class CompressorViewModel(application: Application) : AndroidViewModel(applicati
         // Resolve the display name independently — if metadata extraction throws below
         // (HDR videos, unsupported codecs, slow URIs), we still keep the original name.
         val originalName = queryDisplayName(context, uri)
-
         var size = 0L
         var width = 0
         var height = 0

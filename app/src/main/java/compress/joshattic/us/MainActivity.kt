@@ -162,11 +162,6 @@ fun CompressorApp(viewModel: CompressorViewModel) {
     // SAF-based picker — preserves the real file name (Photo Picker hides it for privacy on API 33+).
     val pickMedia = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { uri ->
         if (uri != null) {
-            try {
-                context.contentResolver.takePersistableUriPermission(uri, Intent.FLAG_GRANT_READ_URI_PERMISSION)
-            } catch (_: SecurityException) {
-                // Some providers don't grant persistable URIs; the URI is still readable for this session.
-            }
             viewModel.updateSelectedUri(context, uri)
         }
     }
